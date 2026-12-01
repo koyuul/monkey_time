@@ -17,20 +17,19 @@ class ClockWidget(BaseWidget):
             lv.FLEX_ALIGN.END,     # Horizontal: right-aligned
             lv.FLEX_ALIGN.END
         )
-        self.root.set_style_pad_right(16, 0)  # Inset from right border
-        self.root.set_style_pad_row(2, 0)     # Spacing between day and time
+        self.root.set_style_pad_right(0, 0)  # Inset from right border
 
-        # 1. Day of the week (smaller font, on top)
-        self.weekday = lv.label(self.root)
-        self.weekday.set_style_text_font(self.fonts["space_sans_serif_md"], 0)
-        self.weekday.set_style_text_color(self.palette["ACCENT"], 0)
-        self.weekday.set_text("")
-
-        # 2. Time (enlarged font, below the day)
         self.time = lv.label(self.root)
         self.time.set_style_text_font(self.fonts["space_mono_lg"], 0)
         self.time.set_style_text_color(self.palette["NEUTRAL"], 0)
+        self.time.set_style_margin_bottom(-16, 0)
         self.time.set_text("")
+
+        self.weekday = lv.label(self.root)
+        self.weekday.set_style_text_font(self.fonts["space_sans_serif_md"], 0)
+        self.weekday.set_style_text_color(self.palette["ACCENT"], 0)
+        self.weekday.set_style_pad_right(16, 0)
+        self.weekday.set_text("")
 
     def set_time(self, dt):
         self.time.set_text(f"{dt.hour:02d}:{dt.minute:02d}")
@@ -38,7 +37,7 @@ class ClockWidget(BaseWidget):
     def set_weekday(self, dt):
         month_str = self.time_manager.get_month(dt.month)
         weekday_str = self.time_manager.get_weekday(dt.weekday)
-        self.weekday.set_text(f"{month_str} {dt.day}, {weekday_str}")
+        self.weekday.set_text(f"{weekday_str}, {month_str} {dt.day}")
 
     def activate(self):
         # Update immediately on activation so labels aren't blank

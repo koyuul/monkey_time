@@ -11,16 +11,17 @@ class BaseWidget:
 
         # Load some fonts
         self.fonts = {
-            "space_mono_lg": lv.binfont_create("K:space_mono_96.bin"),
-            "space_sans_serif_md": lv.binfont_create("K:space_sans_serif_16.bin")
+            "space_mono_lg": lv.binfont_create("K:space_mono_104.bin"),
+            "space_sans_serif_md": lv.binfont_create("K:space_sans_serif_24.bin")
         }
         self.root.set_style_text_font(self.fonts["space_sans_serif_md"], 0)
         
         # Default widget styling (visible border for visual bounds)
         self.palette = dict(palette)
         self.root.set_style_bg_opa(0, 0)
-        self.root.set_style_border_width(0, 0)
+        # self.root.set_style_border_width(0, 0)
         self.root.set_style_text_color(palette["NEUTRAL"], 0)
+        self.root.remove_flag(lv.obj.FLAG.SCROLLABLE)  # Prevent scrollbars from popping up
 
     def build(self):
         raise NotImplementedError
