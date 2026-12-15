@@ -15,24 +15,25 @@ def _color(rgb_hex):
 
 
 COLORS = {
-    "teracotta": _color(0xB5552D),
     "terracotta": _color(0xB5552D),
     "ivory": _color(0xF2EBE1),
     "forest": _color(0x3C4A3B),
     "slate": _color(0x1D1D1B),
+    "ash": _color(0xCFCFC9)
 }
 
 PALETTES = {
     "LIGHT_MODE": {
         "BACKGROUND": COLORS["ivory"],
         "NEUTRAL": COLORS["slate"],
-        "ACCENT": COLORS["teracotta"],
+        "NEUTRAL_MUTED": COLORS["ash"],
+        "ACCENT": COLORS["terracotta"],
         "STATUS": COLORS["forest"],
     },
     "DARK_MODE": {
         "BACKGROUND": COLORS["slate"],
         "NEUTRAL": COLORS["ivory"],
-        "ACCENT": COLORS["teracotta"],
+        "ACCENT": COLORS["terracotta"],
         "STATUS": COLORS["forest"],
     },
 }
