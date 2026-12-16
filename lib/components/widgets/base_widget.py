@@ -1,6 +1,6 @@
 import lvgl as lv
 
-from lib.styles.theme import PALETTES
+from lib.styles.theme import PALETTES, get_fonts
 
 
 class BaseWidget:
@@ -9,12 +9,8 @@ class BaseWidget:
         self.width = width
         self.height = height
 
-        # Load some fonts
-        self.fonts = {
-            "space_mono_lg": lv.binfont_create("K:space_mono_104.bin"),
-            "space_sans_serif_sm": lv.binfont_create("K:space_sans_serif_16.bin"),
-            "space_sans_serif_md": lv.binfont_create("K:space_sans_serif_24.bin"),
-        }
+        # Use shared cached fonts from theme
+        self.fonts = get_fonts()
         self.root.set_style_text_font(self.fonts["space_sans_serif_md"], 0)
         
         # Default widget styling (visible border for visual bounds)

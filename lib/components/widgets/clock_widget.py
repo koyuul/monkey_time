@@ -22,7 +22,7 @@ class ClockWidget(BaseWidget):
         self.time = lv.label(self.root)
         self.time.set_style_text_font(self.fonts["space_mono_lg"], 0)
         self.time.set_style_text_color(self.palette["NEUTRAL"], 0)
-        self.time.set_style_margin_bottom(-16, 0)
+        self.time.set_style_margin_bottom(0, 0)
         self.time.set_text("")
 
         self.weekday = lv.label(self.root)

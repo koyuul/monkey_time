@@ -4,10 +4,17 @@ from lib.components.widgets.base_widget import BaseWidget
 
 
 class AlarmWidget(BaseWidget):
-    def load_png_dsc(self, path):
+    def load_a1_dsc(self, path, width, height):
         with open(path, "rb") as f:
             data = f.read()
         return lv.image_dsc_t({
+            "header": {
+                "magic": getattr(lv, "IMAGE_HEADER_MAGIC", 0x19),
+                "cf": lv.COLOR_FORMAT.A1,
+                "w": width,
+                "h": height,
+                "stride": (width + 7) // 8,
+            },
             "data_size": len(data),
             "data": data,
         })
@@ -29,6 +36,8 @@ class AlarmWidget(BaseWidget):
 
         image = lv.image(container)
         image.set_src(image_dsc)
+        image.set_style_image_recolor(self.palette["NEUTRAL_MUTED"], 0)
+        image.set_style_image_recolor_opa(255, 0)
 
         label = lv.label(container)
         label.set_style_text_font(self.fonts["space_sans_serif_sm"], 0)
@@ -50,14 +59,14 @@ class AlarmWidget(BaseWidget):
         self.root.set_style_pad_all(0, 0)
 
         # Keep image descriptor referenced on self so MicroPython GC does not free it
-        self.sleepy_dsc = self.load_png_dsc("./sleepy.png")
+        self.sleepy_dsc = self.load_a1_dsc("./sleepy_a1.bin", 75, 50)
         self.content, self.image, self.sleep_time = self._create_alarm_entry(self.sleepy_dsc, "11:30")
         
         self.arrow = lv.label(self.root)
         self.arrow.set_style_text_color(self.palette["NEUTRAL_MUTED"], 0)
         self.arrow.set_text(">")
 
-        self.wakey_dsc = self.load_png_dsc("./wakey.png") 
+        self.wakey_dsc = self.load_a1_dsc("./wakey_a1.bin", 75, 50)
         self.wake_content, self.wake_image, self.wake_time = self._create_alarm_entry(self.wakey_dsc, "7:30")
         # self.root.set_style_border_width(0, 0)
 

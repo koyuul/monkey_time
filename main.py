@@ -1,6 +1,8 @@
 """
     Main entry for Monkey Hour.
 """
+import gc
+
 import uasyncio as asyncio
 
 from lib.analog_input_manager import AnalogInputManager
@@ -41,8 +43,9 @@ async def _scheduler_loop(use_peripherals):
     screen_manager.register("settings", settings_screen)
     screen_manager.register("clock", clock_screen)
     screen_manager.show("clock")
-    
-    seconds_elapsed = 0 
+    gc.collect()
+    print("Entered loop, free mem:", gc.mem_free())
+    seconds_elapsed = 0
     while True:
         time_manager.notify()
         screen_manager.update()
